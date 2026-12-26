@@ -37,7 +37,7 @@ const makeBank = () => {
             return chain;
         }
     };
-    return {bank: new SoundBank({}, prime), chains};
+    return {bank: new SoundBank({DECAY_DURATION: 0.001}, prime), chains};
 };
 
 test('removeSoundPlayer releases the player, effects and target', t => {
@@ -55,10 +55,13 @@ test('removeSoundPlayer releases the player, effects and target', t => {
 
     t.same(Object.keys(bank.soundPlayers), ['kept']);
     t.equal(removed.disposed, 1);
-    t.equal(chains[0].disposed, 1);
+    t.equal(chains[0].disposed, 0, 'effects stay connected while the sound fades out');
     t.equal(bank.soundEffects.size, 0);
     t.equal(bank.playerTargets.size, 0);
-    t.end();
+    setTimeout(() => {
+        t.equal(chains[0].disposed, 1);
+        t.end();
+    }, 30);
 });
 
 test('removeSoundPlayer lets a playing sound finish first', t => {

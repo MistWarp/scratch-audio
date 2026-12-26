@@ -64,7 +64,7 @@ class SoundBank {
         }
 
         const effects = this.soundEffects.get(soundId);
-        if (effects) effects.dispose();
+        if (effects) setTimeout(() => effects.dispose(), this.audioEngine.DECAY_DURATION * 2000);
         this.soundEffects.delete(soundId);
         this.playerTargets.delete(soundId);
         player.dispose();
