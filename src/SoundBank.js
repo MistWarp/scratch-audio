@@ -54,6 +54,23 @@ class SoundBank {
         this.soundPlayers[soundPlayer.id] = soundPlayer;
     }
 
+    removeSoundPlayer (soundId) {
+        const player = this.soundPlayers[soundId];
+        if (!player) return;
+
+        if (player.isPlaying) {
+            player.finished().then(() => this.removeSoundPlayer(soundId));
+            return;
+        }
+
+        const effects = this.soundEffects.get(soundId);
+        if (effects) effects.dispose();
+        this.soundEffects.delete(soundId);
+        this.playerTargets.delete(soundId);
+        player.dispose();
+        delete this.soundPlayers[soundId];
+    }
+
     /**
      * Get a sound player by id.
      * @param {string} soundId - sound to look for
