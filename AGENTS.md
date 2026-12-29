@@ -1,24 +1,11 @@
-# AGENTS.md
+# MistWarp audio
 
-scratch-audio plays MistWarp project sounds: decoding (including ADPCM), the sound players, effects such as pitch, pan and volume, and microphone loudness. It is a fork of TurboWarp's audio engine, written in CommonJS JavaScript, and scratch-gui pins it to a commit.
+The VM calls `src/AudioEngine.js` directly. Keep its API and player and effect methods stable. Use `SoundPlayer.js` for individual sounds, `SoundBank.js` for target sounds, `effects/` for pitch, pan and volume, and `Loudness.js` for microphone input. Preserve ADPCM decoding. Resume suspended AudioContexts after a user gesture.
 
-## Where code goes
+## Verify
 
-- `src/AudioEngine.js` is the entry point the VM uses. `SoundPlayer.js` plays one sound, `SoundBank.js` holds a target's sounds, and `effects/` holds the effect chain. `Loudness.js` reads the microphone.
+Preserve Scratch timing and effects, including the [sound parity regression](https://git.rotur.dev/Mist/scratch-parity). Run `npm test` once for lint, tap and build, then `npm run check:conventions`. This tap version lacks the terse reporter. No code comments or em dashes.
 
-## Things that look safe to change but are not
+## Pull requests
 
-- Sound timing and effects must match Scratch. The scratch-parity project (git.rotur.dev/Mist/scratch-parity) includes a sound timing regression, and its results must not change.
-- Browsers suspend an `AudioContext` until the page gets a user gesture. Resume it, don't assume it is running.
-- Keep the `AudioEngine`, `SoundPlayer` and effect method names stable. scratch-vm calls them directly.
-
-## Checks
-
-`npm run lint`, `npm run tap` (this tap version has no `terse` reporter), `npm run build`, and `npm run check:conventions`, which rejects code comments and em dashes in the lines you add.
-
-## Working here
-
-- The default branch is `develop`. This repo is a fork, so open PRs with `gh pr create -R MistWarp/scratch-audio --base develop`.
-- No code comments: name things so the code explains itself. No em dashes anywhere.
-- Never add `Co-Authored-By` or any AI or tool attribution to commits or PRs.
-- READMEs are overviews. Documentation goes in MistWarp/docs (https://mistwarp.org/docs/).
+Open against this fork with `gh pr create -R MistWarp/scratch-audio --base develop`. Keep commits and PRs free of tool attribution. Keep READMEs brief and put documentation in [MistWarp/docs](https://mistwarp.org/docs/).
